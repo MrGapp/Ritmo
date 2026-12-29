@@ -1,0 +1,136 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ritmo-version" content="2.4.0"><title>Recuperación · Ritmo</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#163a2e;background:#f5f8f4;margin:0}main{width:min(92%,670px);margin:28px auto 65px}h1{font-size:clamp(24px,6vw,34px);letter-spacing:-1px}h2{font-size:20px;margin:25px 0 8px}section,article{padding:18px;border:1px solid #dfe9e2;border-radius:18px;background:white;margin:12px 0}a{font-weight:650;color:#146749}button{font:600 14px system-ui;border:0;border-radius:11px;background:#146749;color:white;padding:13px;margin:5px 6px 0 0;cursor:pointer}button+button,#exportNow{color:#146749;background:#e0f0e6}button:disabled{opacity:.45}p,#copies{font-size:15px;color:#50665d}#error{font-weight:600;color:#9b4812}header{display:flex;justify-content:space-between;align-items:center}header b{font-size:23px}
+</style>
+<main><header><b>Ritmo</b><a id="home" href="./">Abrir mi rutina</a></header><h1>Copias y recuperación</h1>
+<section><strong id="current"></strong><p>Cambiar de versión conserva los registros actuales. Cierra las demás ventanas de Ritmo antes de cambiar o restaurar.</p><button id="switch"></button></section>
+<h2>Copias en este dispositivo</h2><p>Se guardan las cinco copias más recientes, incluido el estado anterior a cada actualización. Incluyen rutina, progreso, tema y ajustes de Calendar. Las descargas JSON incluyen solo la rutina y el progreso.</p>
+<button id="copy">Guardar copia</button><button id="exportNow">Descargar rutina actual</button><p id="error" role="status"></p><div id="copies"></div></main>
+<script>function valid(data){
+ return data&&Array.isArray(data.tasks)&&data.tasks.every(t=>t&&typeof t.name==='string'&&(t.finish===undefined||typeof t.finish==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t.finish)&&t.finish!==t.time)&&[t.onStart,t.onEnd].every(v=>v===undefined||typeof v==='boolean')&&typeof t.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t.time)&&['number','string'].includes(typeof t.id)&&Array.isArray(t.days)&&t.days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&typeof t.start==='string'&&(!t.end||typeof t.end==='string'))&&data.done&&typeof data.done==='object'&&!Array.isArray(data.done)&&Object.values(data.done).every(x=>typeof x==='boolean')
+}
+const storage='ritmo:1:'+new URL('.',location.href).pathname
+const currentRelease='2.4.0',oldRelease='2.3.0'
+const vaultKey=storage+':copies',flagKey=storage+':useOld',versionKey=storage+':lastRelease'
+const fields=[':theme',':client',':cal:']
+function allowedKey(k){return k===':theme'||k===':client'||k.startsWith(':cal:')}
+function prefsCopy(){
+ const prefs={}
+ for(let i=0;i<localStorage.length;i++){
+  const k=localStorage.key(i)
+  if(k.startsWith(storage)&&allowedKey(k.slice(storage.length)))prefs[k.slice(storage.length)]=localStorage.getItem(k)
+ }
+ return prefs
+}
+function migrate(data){
+ if(!valid(data)||![undefined,0,1,2].includes(data.schema))throw Error('Formato no compatible. Tus datos originales siguen guardados.')
+ let result={...data}
+ if(!result.schema){
+  result.tasks=result.tasks.map(t=>({...t,onStart:t.onStart??(t.alarm===0),onEnd:t.onEnd??false}))
+  result.schema=1
+ }
+ if(result.schema===1){
+  result.tasks=result.tasks.map(t=>({...t,alarm:t.alarm===0?-1:(t.alarm??-1)}))
+  result.schema=2
+ }
+ if(!valid(result))throw Error('No se pudo comprobar la migración.')
+ return result
+}
+function readVault(){
+ const list=JSON.parse(localStorage.getItem(vaultKey)||'[]')
+ if(!Array.isArray(list))throw Error('No se pudo abrir el historial de copias.')
+ return list
+}
+function backup(reason,force=false){
+ const raw=localStorage.getItem(storage)
+ const prefs=prefsCopy()
+ const list=readVault()
+ if(!force&&!raw&&!Object.keys(prefs).length)return
+ const last=list[0]
+ if(!force&&last&&last.raw===raw&&JSON.stringify(last.prefs)===JSON.stringify(prefs))return
+ const snapshot={at:Date.now(),reason,release:localStorage.getItem(versionKey)||'anterior',raw,prefs}
+ const next=JSON.stringify([snapshot,...list].slice(0,5))
+ localStorage.setItem(vaultKey,next)
+ if(localStorage.getItem(vaultKey)!==next)throw Error('No se pudo verificar la copia.')
+}
+function originalState(){
+ const raw=localStorage.getItem(storage)
+ return raw===null?{schema:2,tasks:[],done:{}}:JSON.parse(raw)
+}
+function bootState(){
+ const old=localStorage.getItem(versionKey)
+ const raw=localStorage.getItem(storage)
+ if(old!==currentRelease)backup('Antes de actualizar a '+currentRelease)
+ const data=originalState()
+ if(data.schema!==2&&old===currentRelease)backup('Antes de migrar')
+ const next=migrate(data)
+ if(raw!==null&&JSON.stringify(next)!==raw)localStorage.setItem(storage,JSON.stringify(next))
+ localStorage.setItem(versionKey,currentRelease)
+ return next
+}
+function restoreCopy(item){
+ const next=migrate(item.raw===null?{tasks:[],done:{}}:JSON.parse(item.raw))
+ const before=localStorage.getItem(storage),prefs=prefsCopy()
+ backup('Antes de restaurar',true)
+ const writePrefs=obj=>{
+  for(const k of Object.keys(prefsCopy()))localStorage.removeItem(storage+k)
+  for(const [k,v] of Object.entries(obj||{}))if(allowedKey(k)&&typeof v==='string')localStorage.setItem(storage+k,v)
+ }
+ try{
+  localStorage.setItem(storage,JSON.stringify(next))
+  writePrefs(item.prefs)
+ }catch(err){
+  if(before===null)localStorage.removeItem(storage);else localStorage.setItem(storage,before)
+  writePrefs(prefs);throw err
+ }
+}
+function downloadCopy(raw){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([raw??'{"tasks":[],"done":{}}'],{type:'application/json'}))
+ a.download='Ritmo-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+const q=s=>document.querySelector(s)
+const oldMode=localStorage.getItem(flagKey)===currentRelease
+const page=oldMode?'anterior.html':'./'
+q('#home').href=page
+q('#current').textContent='Versión seleccionada · '+(oldMode?oldRelease:currentRelease)
+q('#switch').textContent=oldMode?'Volver a Ritmo '+currentRelease:'Volver a Ritmo '+oldRelease
+function errorMsg(err){
+ q('#error').textContent=err.name==='QuotaExceededError'?'Falta espacio para la copia. Descarga tu rutina antes de continuar.':'No se pudo completar la operación. Conserva una copia descargada y revisa el almacenamiento.'
+}
+q('#exportNow').onclick=()=>downloadCopy(localStorage.getItem(storage))
+q('#switch').onclick=async()=>{
+ const dest=oldMode?'index.html':'anterior.html'
+ if(!confirm('Se recargará Ritmo con la versión '+(oldMode?currentRelease:oldRelease)+'. Se conservarán los registros actuales. Cierra otras ventanas de Ritmo antes de continuar.'))return
+ try{
+  const r=await fetch('./'+dest,{cache:'no-store'})
+  if(!r.ok||!(await r.text()).includes('name="ritmo-version" content="'+(oldMode?currentRelease:oldRelease)+'"'))throw Error('Versión no disponible')
+  const data=migrate(originalState())
+  if(!valid(data))throw Error()
+  backup('Antes de cambiar de versión',true)
+  if(oldMode)localStorage.removeItem(flagKey);else localStorage.setItem(flagKey,currentRelease)
+  location.replace('./'+dest)
+ }catch(e){errorMsg(e)}
+}
+function listCopies(){
+ const list=readVault()
+ q('#copies').replaceChildren()
+ if(!list.length)q('#copies').textContent='Todavía no hay copias. La primera se crea al actualizar una rutina guardada o al pulsar Guardar copia.'
+ for(const item of list){
+  const card=document.createElement('article'),title=document.createElement('strong'),detail=document.createElement('p'),restore=document.createElement('button'),download=document.createElement('button')
+  title.textContent=new Date(item.at).toLocaleString('es-CO',{dateStyle:'medium',timeStyle:'medium'})
+  detail.textContent=item.reason+' · Versión '+item.release
+  restore.textContent='Restaurar copia';download.textContent='Descargar rutina'
+  try{const data=migrate(item.raw===null?{tasks:[],done:{}}:JSON.parse(item.raw));detail.textContent+=' · '+Object.values(data.done).filter(Boolean).length+' marcas de progreso'}
+  catch{restore.disabled=true;detail.textContent+=' · Solo descarga'}
+  restore.onclick=()=>{
+   if(!confirm('¿Restaurar la copia del '+title.textContent+'? Reemplazará la rutina, el progreso y los ajustes locales. Antes guardaremos una copia del estado actual.'))return
+   try{restoreCopy(item);location.replace(page)}catch(e){errorMsg(e)}
+  }
+  download.onclick=()=>downloadCopy(item.raw)
+  card.append(title,detail,restore,download);q('#copies').append(card)
+ }
+}
+q('#copy').onclick=()=>{try{backup('Copia manual',true);listCopies();q('#error').textContent='Copia guardada en este dispositivo.'}catch(e){errorMsg(e)}}
+try{listCopies()}catch(e){errorMsg(e)}
+</script></html>

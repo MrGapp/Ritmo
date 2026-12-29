@@ -1,13 +1,50 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#156448"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./192.png"><title>Ritmo · Mi rutina</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#156448"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./192.png"><meta name="ritmo-version" content="2.4.0"><title>Ritmo · Mi rutina</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#182e26;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #e7eae4}main,nav{width:min(940px,92%);margin:auto}nav,.line,.row,.hero,.tabs,button,.mark{display:flex;align-items:center}nav,.line{justify-content:space-between}nav{height:74px}.brand{font-size:24px;letter-spacing:-1px;font-weight:780;display:flex;align-items:center;gap:11px}.mark{gap:3px;transform:skew(-17deg)}i{display:block;width:7px;height:18px;background:#18805a;border-radius:5px}i:nth-child(2){height:30px}i:last-child{height:23px;background:#7eb944}.tabs{padding:4px;background:#f1f3ef;border-radius:13px}button{cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:inherit;border:0;background:none;border-radius:10px;justify-content:center;gap:8px;padding:10px 15px}button:hover{background:#edf3ec}.tabs button{padding:8px 18px;color:#617068}.tabs .active{background:white;box-shadow:0 1px 4px #0002;color:#126346}svg{width:19px;height:19px;flex:none}.primary,.selected,.primary:hover,.selected:hover{background:#156448;color:white}.primary{padding:13px 18px}.primary:hover{background:#0b5037}h1{font-size:34px;letter-spacing:-1.4px;margin:0}main{padding:31px 0 50px}.hero{background:#e1f2cf;border-radius:22px;position:relative;overflow:hidden;height:151px;margin:22px 0;gap:22px;padding:0 32px}.art{position:absolute;right:0;bottom:0;height:100%;width:61%}.ring{width:95px;height:95px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#177450 var(--p),#ffffffb8 0);position:relative}.ring b{display:grid;place-items:center;background:#e1f2cf;width:77px;height:77px;border-radius:50%;font-size:24px;letter-spacing:-1px}.copy{position:relative}.copy strong{font-size:21px;letter-spacing:-.6px}.copy div{color:#43634c;margin-top:5px;font-size:15px}.panel{background:white;border:1px solid #e2e7df;border-radius:19px;overflow:hidden}.week{padding:14px 20px 17px}.controls{display:flex;align-items:center;gap:5px}.controls button{padding:7px;border:1px solid #e2e7df}.controls #today{padding:7px 13px;margin-right:5px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}.days button{flex-direction:column;gap:2px;padding:8px 0;font-weight:500;border-radius:13px}.days b{font-size:20px}.days span{opacity:.8}.days small{font-size:12px}h2{font-size:21px;letter-spacing:-.6px;margin:24px 0 15px}.row{gap:16px;padding:14px 20px;min-height:70px}.row+.row{border-top:1px solid #edf0ea}.check{border:2px solid #bfcac2;width:23px;height:23px;border-radius:8px;padding:0;flex:none}.done .check{background:#167353;color:white;border-color:#167353}.done .task{text-decoration:line-through;color:#708178}.task{font-size:16px;flex:1;justify-content:start;text-align:left;padding:5px 0;overflow-wrap:anywhere}.task:hover{background:none;color:#197450}.symbol{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;flex:none}.symbol svg{width:22px;height:22px}.edit{padding:7px;color:#708178}time{font-size:14px;color:#596b62;font-variant-numeric:tabular-nums}.empty{text-align:center;padding:32px}.bar{height:9px;background:#e9efe8;border-radius:10px;flex:1;overflow:hidden}.bar div{background:#389369;height:100%}.summary{width:100%;border-radius:0}.summary span{width:100px;text-align:left}dialog{border:none;color:inherit;border-radius:20px;padding:24px;width:min(430px,94%)}dialog::backdrop{background:#102e2566}dialog h2{margin:0}label,legend{display:block;font-size:14px;font-weight:600;margin-top:17px}input{display:block;font:inherit;font-size:16px;border:1px solid #ccd7cd;border-radius:10px;padding:11px;width:100%;margin-top:6px}fieldset{border:0;padding:0;margin:18px 0}.choices{display:flex;justify-content:space-between;gap:3px}.choices label{flex:1;margin-top:9px}.choices input{position:absolute;opacity:0;width:1px}.choices span{display:block;text-align:center;background:#edf2ec;padding:10px 0;border-radius:8px;cursor:pointer}.choices :checked+span{background:#156448;color:white}.choices :focus-visible+span{outline:2px solid orange}p{font-size:14px;color:#596b62}#del{color:#b53c34}[hidden]{display:none!important}
 @media(max-width:650px){nav{height:64px}.tabs button{padding:8px 12px}.tabs svg{display:none}main{padding-top:22px}h1{font-size:27px}.primary{padding:11px 12px}.hero{height:132px;padding:0 14px;gap:12px;margin:16px 0}.art{width:62%;height:70%;right:-14%;mask-image:linear-gradient(90deg,transparent,#000 55%)}.ring{width:68px;height:68px}.ring b{width:55px;height:55px;font-size:18px}.copy strong{font-size:17px}.copy div{font-size:13px;max-width:133px}.week{padding:12px 9px}.days{gap:2px}.days button{font-size:13px}.days b{font-size:17px}.row{gap:9px;padding:12px 10px}.task{font-size:14px}.symbol{width:32px;height:34px}.edit{padding:3px}time{font-size:13px}.week strong{font-size:14px}h2{font-size:18px}}
 details,.chart{padding:20px;margin-top:20px}summary{cursor:pointer;font-weight:600}.chart h2{margin:8px 0 20px}#grid{display:grid;grid-template-columns:32px repeat(13,minmax(0,1fr));gap:4px;align-items:center;font-size:12px;color:#52645c}#grid button{padding:0;width:100%;height:34px;border-radius:5px;box-shadow:inset 0 0 0 1px #112b2010}#grid button[aria-pressed=true]{outline:2px solid #173d32;outline-offset:1px}#grid button:disabled{opacity:.25;cursor:default}.g0{background:#e7ece9}.g1{background:#bce99c}.g2{background:#78cc85}.g3{background:#33a266}.g4{background:#106044}.free{background:white;border:1px dashed #afc9b7}.legend{display:flex;align-items:center;justify-content:end;gap:5px;font-size:13px;margin-top:18px}.legend span{width:15px;height:15px;border-radius:4px}.detail{border-top:1px solid #e1e8df;padding-top:16px}#score{font-size:14px;margin-top:5px}#offline{text-align:center}.check:disabled{opacity:.45}.task:disabled{color:inherit}button{touch-action:manipulation}
 @media(max-width:650px){.chart{padding:14px 10px}#grid{gap:3px;grid-template-columns:26px repeat(13,minmax(0,1fr))}#grid button{height:26px;border-radius:4px}.tabs button{padding:8px;font-size:13px}.brand{font-size:20px;gap:7px}.detail{font-size:14px}.chart h2{font-size:17px}#hist h1{font-size:23px}.controls{gap:3px}.chart p{font-size:13px}.check{width:24px;height:24px}}
 @media(max-width:360px){.mark{display:none}.tabs button{padding:8px 6px}.symbol{display:none}}
-</style>
-<header><nav><div class="brand"><div class="mark"><i></i><i></i><i></i></div>Ritmo</div><div class="tabs"><button id="day">Día</button><button id="seven">Semana</button><button id="history">Progreso</button></div></nav></header>
-<main><div id="routine"><div class="line"><h1>Mi rutina</h1><button id="add" class="primary">Nueva actividad</button></div>
+:root{--bg:#f7f8f5;--card:white;--ink:#182e26;--muted:#52645c;--accent:#156448;--alt:#edf3ec;--line:#e2e7df;--angle:0deg}
+:root[data-theme=mar]{--bg:#eff6ff;--ink:#143154;--accent:#1662ae;--alt:#def0ff;--line:#cfdeed;--angle:92deg}
+:root[data-theme=lila]{--bg:#f8f4ff;--ink:#36254a;--accent:#7343a6;--alt:#efe5fa;--line:#e6daf4;--angle:162deg}
+:root[data-theme=noche]{color-scheme:dark;--bg:#101721;--card:#1b2635;--ink:#edf5ff;--muted:#becbe0;--alt:#29394e;--line:#34475e;--accent:#26689e;--angle:96deg}
+body{background:var(--bg);color:var(--ink)}header,.panel,dialog,.tabs .active,input,select,.choices span,.free{background:var(--card);color:var(--ink)}
+.panel,.row+.row,header,input,.controls button,.detail,select{border-color:var(--line)}
+.tabs,.choices span,.bar,button:hover,.task:hover{background:var(--alt);color:var(--ink)}
+p,time,.tabs button,.edit,.done .task,#grid{color:var(--muted)}
+.primary,.primary:hover,.selected,.selected:hover,.done .check,.choices :checked+span,.mark i{background:var(--accent);color:white;border-color:var(--accent)}
+.hero{filter:hue-rotate(var(--angle));color:#182e26}
+[data-theme=noche] .hero{filter:hue-rotate(95deg) brightness(.84)}
+[data-theme=noche] #del{color:#ffa8aa}
+#themes{display:grid;grid-template-columns:1fr 1fr;gap:7px}#themes button{border:2px solid var(--line);justify-content:start;padding:10px}
+#themes button:before{content:'';width:16px;height:16px;border-radius:50%;background:#19734e}
+#themes [data-t=mar]:before{background:#287bc9}#themes [data-t=lila]:before{background:#9159c6}#themes [data-t=noche]:before{background:#14243b;border:1px solid #8ea6cb}
+#themes [aria-pressed=true]{border-color:var(--accent);background:var(--alt)}
+#prefs h3{font-size:16px;margin:20px 0 10px}#prefs p{line-height:1.5}#prefs{max-height:90dvh;overflow:auto}
+select{font:inherit;font-size:16px;width:100%;padding:10px;border-radius:10px;margin-top:6px}
+#settings{padding:7px;font-size:22px}nav{gap:5px}.tabs{margin-left:auto}
+@media(max-width:440px){.tabs button{padding:8px 6px}.brand{font-size:18px}.mark{display:none}#settings{padding:5px}.tabs button{font-size:13px}dialog{padding:17px}.row{gap:6px}}
+@media(max-width:340px){nav{width:98%}.tabs button{padding:8px 4px}}
+.hours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hours input{width:100%;min-width:0;max-width:100%;height:45px;padding:8px}
+#duration{margin:6px 0;font-size:14px}.signals{margin:14px 0 0}.signals>label{display:flex;justify-content:space-between;align-items:center;min-height:43px;margin:0;font-weight:500;border-bottom:1px solid var(--line)}
+.signals input{appearance:none;width:42px;height:25px;margin:0;padding:2px;border-radius:20px;background:#84918d;cursor:pointer;border:0}
+.signals input:before{content:'';display:block;width:21px;height:21px;border-radius:50%;background:white}
+.signals input:checked{background:var(--accent)}.signals input:checked:before{transform:translateX(17px)}
+.signals details{margin:0;padding:12px 0 0;font-size:14px}
+dialog{max-height:92dvh;overflow:auto}fieldset{min-width:0}.task{display:block;min-width:0}.task small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:4px}
+.task strong{font-weight:600}.done .task{text-decoration:none}.done .task strong{text-decoration:line-through}
+#bellMsg{margin:9px 0 14px}#bell{border:1px solid var(--line)}
+@media(max-width:430px){.row .task{font-size:15px}.row{min-height:76px}.row .edit{padding:8px}.row .symbol{display:none}.row .task small{font-size:13px}.row{gap:11px;padding-inline:13px}}
+
+#release{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;margin-bottom:18px;background:var(--alt);border:1px solid var(--line);border-radius:16px}
+#release .controls{flex-wrap:wrap}#release .primary{padding:10px 12px}#releaseTitle{font-size:16px}
+#settings.pending{position:relative}#settings.pending:after{content:'';position:absolute;width:9px;height:9px;border-radius:50%;background:#ea772a;right:1px;top:4px}
+#versions{background:var(--alt);border-radius:14px;padding:14px;margin-top:16px}
+#versions p{margin:7px 0 12px}#versions button{width:100%;padding:11px}#checkBuild{background:var(--card);border:1px solid var(--line)}#checkBuild:disabled{opacity:.7}
+.vault{display:block;background:var(--alt);color:var(--ink);font-weight:650;padding:14px 12px;text-decoration:none;text-align:center;border-radius:12px;font-size:15px;margin-top:13px}.vault:hover{text-decoration:underline}</style>
+<header><nav><div class="brand"><div class="mark"><i></i><i></i><i></i></div>Ritmo</div><div class="tabs"><button id="day">Día</button><button id="seven">Semana</button><button id="history">Progreso</button></div><button id="settings" aria-label="Ajustes" title="Ajustes">⚙</button></nav></header>
+<main><aside hidden id="release" role="status"><strong id="releaseTitle"></strong><div class="controls"><button id="later">Más tarde</button><button class="primary" id="refreshBuild">Actualizar ahora</button></div></aside><div id="routine"><div class="line"><h1>Mi rutina</h1><button id="add" class="primary">Nueva actividad</button></div>
 <div class="hero"><svg class="art" viewBox="0 0 560 150" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="fade"><stop stop-color="#e1f2cf"/><stop offset=".32" stop-color="#e1f2cf" stop-opacity="0"/></linearGradient><g id="tree"><path d="M0 0L-10 23H-6L-15 40H-9L-19 58H19L9 40H15L6 23H10Z"/><path d="M-2 50H2V65H-2Z"/></g></defs>
 <circle cx="377" cy="60" r="37" fill="#ffdc79"/><path fill="#b9db9f" d="M0 128Q70 108 135 81T265 74T426 63T560 45V150H0"/>
@@ -26,9 +63,25 @@ details,.chart{padding:20px;margin-top:20px}summary{cursor:pointer;font-weight:6
 <div class="legend">Menos <span class="g0"></span><span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span> Más</div>
 <p>El verde indica el porcentaje de actividades completadas. Los días libres aparecen sin relleno.</p>
 <div class="line detail"><div><strong id="chosen"></strong><div id="score"></div></div><button id="view" class="primary">Ver día</button></div></section></section>
-<details class="panel"><summary>Mis datos</summary><p>Tu rutina se guarda en este dispositivo. Exporta una copia antes de cambiar de navegador o borrar datos.</p><div class="controls"><button id="export">Exportar copia</button><button id="import">Importar rutina</button><input hidden type="file" accept=".json,application/json" id="file"></div><p id="msg" role="status"></p></details><p id="offline"></p>
+<details class="panel"><summary>Mis datos</summary><p>Tu rutina se guarda en este dispositivo. Exporta una copia antes de cambiar de navegador o borrar datos.</p><div class="controls"><button id="export">Exportar copia</button><button id="import">Importar rutina</button><input hidden type="file" accept=".json,application/json" id="file"></div><a class="vault" href="./recuperar.html">Copias y recuperación</a><p id="msg" role="status"></p></details><p id="offline"></p>
 <p id="warning" hidden>No se pudo guardar en este navegador.</p></main>
-<dialog><form><div class="line"><h2 id="title"></h2><button type="button" id="close" aria-label="Cerrar">✕</button></div><label>Actividad<input id="name" required maxlength="75" placeholder="Ej. Leer 20 minutos"></label><label>Hora<input type="time" id="time" required></label><fieldset><legend>Repetir cada semana</legend><div class="choices"></div></fieldset><p id="notice"></p><div class="line"><button type="button" id="del">Eliminar</button><button class="primary">Guardar</button></div></form></dialog>
+<dialog><form><div class="line"><h2 id="title"></h2><button type="button" id="close" aria-label="Cerrar">✕</button></div><label>Actividad<input id="name" required maxlength="75" placeholder="Ej. Leer 20 minutos"></label><div class="hours"><label>Inicio<input type="time" id="time" required></label><label>Finalización<input type="time" id="finish" required></label></div>
+<p id="duration" aria-live="polite"></p>
+<fieldset class="signals"><legend>Notificaciones</legend>
+<label><span>Al iniciar</span><input id="onStart" type="checkbox" checked></label>
+<label><span>Al finalizar</span><input id="onEnd" type="checkbox"></label>
+<details id="early"><summary>Aviso anticipado</summary><label>Antes del inicio<select id="alarm"><option value="-1">Sin aviso adicional</option><option value="5">5 minutos antes</option><option value="10">10 minutos antes</option><option value="15">15 minutos antes</option><option value="30">30 minutos antes</option><option value="60">60 minutos antes</option></select></label></details>
+</fieldset>
+<fieldset><legend>Repetir cada semana</legend><div class="choices"></div></fieldset><p id="notice"></p><div class="line"><button type="button" id="del">Eliminar</button><button class="primary">Guardar</button></div></form></dialog>
+<dialog id="prefs"><div class="line"><h2>Ajustes</h2><button onclick="this.closest('dialog').close()" aria-label="Cerrar ajustes">✕</button></div>
+<section id="versions"><strong id="installed"></strong><p id="updateStatus" role="status">Comprobando versión…</p><button id="checkBuild">Buscar actualizaciones</button><button class="primary" id="applyBuild" hidden>Actualizar ahora</button></section><a class="vault" href="./recuperar.html">Copias y recuperación</a><h3>Tema</h3><div id="themes"><button data-t="bosque">Bosque</button><button data-t="mar">Océano</button><button data-t="lila">Lavanda</button><button data-t="noche">Noche</button></div>
+<h3>Notificaciones</h3><button id="bell">Permitir notificaciones</button><p id="bellMsg" role="status"></p><p>Ritmo comprueba los avisos mientras el navegador la mantiene activa. Si la cierras o bloqueas el teléfono, usa Google Calendar.</p><h3>Sonido en la app</h3><p>Elige el aviso al editar cada actividad. Para oírlo, activa el sonido en esta sesión y mantén Ritmo visible con la pantalla encendida.</p>
+<button class="primary" id="sound">Activar y probar sonido</button><p id="audioMsg" role="status"></p>
+<h3>Google Calendar</h3><p>Envía los próximos 7 días de actividades con alarma al calendario «Ritmo». Google puede avisarte con la app cerrada si tienes las notificaciones activadas.</p>
+<label>ID de cliente de Google (web)<input id="client" autocomplete="off" placeholder="…apps.googleusercontent.com"></label>
+<p>Se enviarán nombres, fechas y horas. El aviso de fin crea un evento aparte de un minuto, marcado como libre. Repite el envío para actualizar horarios. Los avisos eliminados o desactivados se quitan manualmente en Google.</p>
+<button class="primary" id="send">Conectar y enviar avisos</button><p id="result" role="status"></p></dialog>
+<dialog id="alertBox"><h2>Avisos de Ritmo</h2><p id="alarmText"></p><button class="primary" onclick="this.closest('dialog').close()">Entendido</button></dialog>
 <script>const $=s=>document.querySelector(s), paths={
 sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
 gym:'M3 7v10M6 5v14M18 5v14M21 7v10M6 12h12M1 12h2m18 0h2',
@@ -42,10 +95,130 @@ for(let k of ['day','seven','add','prev','next'])$('#'+k).insertAdjacentHTML('af
 const labels=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],index=d=>(d.getDay()+6)%7,shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),fmt=(d,opts)=>d.toLocaleDateString('es-ES',opts),cap=s=>s[0].toUpperCase()+s.slice(1)
 let date=new Date(),weekly=false,editing,db={tasks:[],done:{}}
 const storage='ritmo:1:'+new URL('.',location.href).pathname
-try{db=JSON.parse(localStorage.getItem(storage))||db}catch{$('#warning').hidden=false}
+const currentRelease='2.4.0',oldRelease='2.3.0'
+const vaultKey=storage+':copies',flagKey=storage+':useOld',versionKey=storage+':lastRelease'
+const fields=[':theme',':client',':cal:']
+function allowedKey(k){return k===':theme'||k===':client'||k.startsWith(':cal:')}
+function prefsCopy(){
+ const prefs={}
+ for(let i=0;i<localStorage.length;i++){
+  const k=localStorage.key(i)
+  if(k.startsWith(storage)&&allowedKey(k.slice(storage.length)))prefs[k.slice(storage.length)]=localStorage.getItem(k)
+ }
+ return prefs
+}
+function migrate(data){
+ if(!valid(data)||![undefined,0,1,2].includes(data.schema))throw Error('Formato no compatible. Tus datos originales siguen guardados.')
+ let result={...data}
+ if(!result.schema){
+  result.tasks=result.tasks.map(t=>({...t,onStart:t.onStart??(t.alarm===0),onEnd:t.onEnd??false}))
+  result.schema=1
+ }
+ if(result.schema===1){
+  result.tasks=result.tasks.map(t=>({...t,alarm:t.alarm===0?-1:(t.alarm??-1)}))
+  result.schema=2
+ }
+ if(!valid(result))throw Error('No se pudo comprobar la migración.')
+ return result
+}
+function readVault(){
+ const list=JSON.parse(localStorage.getItem(vaultKey)||'[]')
+ if(!Array.isArray(list))throw Error('No se pudo abrir el historial de copias.')
+ return list
+}
+function backup(reason,force=false){
+ const raw=localStorage.getItem(storage)
+ const prefs=prefsCopy()
+ const list=readVault()
+ if(!force&&!raw&&!Object.keys(prefs).length)return
+ const last=list[0]
+ if(!force&&last&&last.raw===raw&&JSON.stringify(last.prefs)===JSON.stringify(prefs))return
+ const snapshot={at:Date.now(),reason,release:localStorage.getItem(versionKey)||'anterior',raw,prefs}
+ const next=JSON.stringify([snapshot,...list].slice(0,5))
+ localStorage.setItem(vaultKey,next)
+ if(localStorage.getItem(vaultKey)!==next)throw Error('No se pudo verificar la copia.')
+}
+function originalState(){
+ const raw=localStorage.getItem(storage)
+ return raw===null?{schema:2,tasks:[],done:{}}:JSON.parse(raw)
+}
+function bootState(){
+ const old=localStorage.getItem(versionKey)
+ const raw=localStorage.getItem(storage)
+ if(old!==currentRelease)backup('Antes de actualizar a '+currentRelease)
+ const data=originalState()
+ if(data.schema!==2&&old===currentRelease)backup('Antes de migrar')
+ const next=migrate(data)
+ if(raw!==null&&JSON.stringify(next)!==raw)localStorage.setItem(storage,JSON.stringify(next))
+ localStorage.setItem(versionKey,currentRelease)
+ return next
+}
+function restoreCopy(item){
+ const next=migrate(item.raw===null?{tasks:[],done:{}}:JSON.parse(item.raw))
+ const before=localStorage.getItem(storage),prefs=prefsCopy()
+ backup('Antes de restaurar',true)
+ const writePrefs=obj=>{
+  for(const k of Object.keys(prefsCopy()))localStorage.removeItem(storage+k)
+  for(const [k,v] of Object.entries(obj||{}))if(allowedKey(k)&&typeof v==='string')localStorage.setItem(storage+k,v)
+ }
+ try{
+  localStorage.setItem(storage,JSON.stringify(next))
+  writePrefs(item.prefs)
+ }catch(err){
+  if(before===null)localStorage.removeItem(storage);else localStorage.setItem(storage,before)
+  writePrefs(prefs);throw err
+ }
+}
+function downloadCopy(raw){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([raw??'{"tasks":[],"done":{}}'],{type:'application/json'}))
+ a.download='Ritmo-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+
+if(localStorage.getItem(flagKey)===currentRelease){location.replace('./anterior.html');throw Error('Versión anterior seleccionada')}
+try{db=bootState()}catch(e){
+ const box=document.createElement('main')
+ box.innerHTML='<h1>Ritmo en pausa</h1><p>Comprueba el espacio disponible o recupera una copia compatible. No borres los datos de la aplicación.</p><a href="./recuperar.html">Abrir recuperación</a>'
+ document.body.replaceChildren(box);throw e
+}
 function save(){try{localStorage.setItem(storage,JSON.stringify(db))}catch{$('#warning').hidden=false}render()}
 function stats(d){let k=key(d),tasks=db.tasks.filter(t=>t.start<=k&&(!t.end||t.end>k)&&t.days.includes(index(d))).sort((a,b)=>a.time.localeCompare(b.time)),n=tasks.length,c=tasks.filter(t=>db.done[k+':'+t.id]).length;return {tasks,n,c,d,k}}
 const percent=(c,n)=>n?Math.round(100*c/n)+'%':'0%'
+function minutes(s){let [h,m]=s.split(':');return +h*60+ +m}
+function plus(s,n){let v=(minutes(s)+n)%1440;return [Math.floor(v/60),v%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function finishOf(t){return t.finish||plus(t.time,15)}
+function lengthOf(t){return (minutes(finishOf(t))-minutes(t.time)+1440)%1440}
+function durationLabel(n){return [Math.floor(n/60)?Math.floor(n/60)+' h':'',n%60?n%60+' min':''].filter(Boolean).join(' ')}
+function startEnabled(t){return t.onStart??(t.alarm===0)}
+function early(t){return [5,10,15,30,60].includes(t.alarm)}
+function hasAlarm(t){return startEnabled(t)||t.onEnd||early(t)}
+function scheduleLabel(t){
+ let notices=[]
+ if(startEnabled(t))notices.push('inicio')
+ if(t.onEnd)notices.push('fin')
+ if(early(t))notices.push(t.alarm+' min antes')
+ return t.time+' – '+finishOf(t)+(finishOf(t)<t.time?' (+1 día)':'')+' · '+durationLabel(lengthOf(t))+(t.finish?'':' estimados')+(notices.length?' · 🔔 '+notices.join(' y '):'')
+}
+let keepLength=true,defaultLength=60
+function updateDuration(){
+ const time=$('#time').value,finish=$('#finish').value
+ const n=time&&finish?lengthOf({time,finish}):0
+ $('#finish').setCustomValidity(time&&time===finish?'Elige una hora distinta del inicio.':'')
+ $('#duration').textContent=n?'Duración: '+durationLabel(n)+(finish<time?' · Termina al día siguiente':''):'Elige dos horas distintas.'
+}
+$('#time').oninput=()=>{if(keepLength&&$('#time').value)$('#finish').value=plus($('#time').value,defaultLength);updateDuration()}
+$('#finish').oninput=()=>{keepLength=false;updateDuration()}
+function setupTimes(t){
+ defaultLength=t?lengthOf(t):60;keepLength=!t
+ $('#finish').value=t?finishOf(t):plus($('#time').value,60)
+ $('#onStart').checked=t?startEnabled(t):true
+ $('#onEnd').checked=!!t?.onEnd
+ $('#alarm').value=t&&early(t)?t.alarm:-1
+ $('#early').open=!!(t&&early(t))
+ updateDuration()
+ if(t&&!t.finish)$('#duration').textContent+=' · Estimada, puedes cambiarla.'
+}
+
 function render(){
 showPane(false)
 
@@ -65,8 +238,8 @@ if(!n)list.innerHTML='<div class="empty">Día libre · Sin actividades programad
 for(let t of a.tasks){
 let k=a.k+':'+t.id,done=!!db.done[k],row=document.createElement('div'),[type,bg,fg]=/calistenia|entren|ejercicio/i.test(t.name)?['gym','#ede7ff','#8056c3']:/comer|desay|almor|cenar/i.test(t.name)?['food','#ffe8dc','#bc5c32']:/dorm|sueño/i.test(t.name)?['moon','#e8e9fc','#5254a5']:/levantar|despert/i.test(t.name)?['sun','#fff1c9','#c67a04']:['work','#dfefFF','#336ba8']
 row.className='row'+(done?' done':'')
-row.innerHTML='<button class="check" role="checkbox" aria-checked="'+done+'">'+(done?icon('check'):'')+'</button><div class="symbol" style="color:'+fg+';background:'+bg+'">'+icon(type)+'</div><button class="task"></button><time>'+t.time+'</time><button class="edit">'+icon('edit')+'</button>'
-let [check,name,edit]=row.querySelectorAll('button');name.textContent=t.name;check.ariaLabel=t.name;edit.ariaLabel='Editar '+t.name
+row.innerHTML='<button class="check" role="checkbox" aria-checked="'+done+'">'+(done?icon('check'):'')+'</button><div class="symbol" style="color:'+fg+';background:'+bg+'">'+icon(type)+'</div><button class="task"></button><button class="edit">'+icon('edit')+'</button>'
+let [check,name,edit]=row.querySelectorAll('button');let title=document.createElement('strong'),info=document.createElement('small');title.textContent=t.name;info.textContent=scheduleLabel(t);name.append(title,info);check.ariaLabel=t.name;edit.ariaLabel='Editar '+t.name
 if(a.k>key(new Date())){check.disabled=name.disabled=true;check.title='Fecha futura'};check.onclick=name.onclick=()=>{db.done[k]=!done;save()};edit.onclick=()=>openForm(t);list.append(row)
 }}
 function select(d){date=d;weekly=false;render()}
@@ -75,7 +248,7 @@ $('#today').onclick=()=>select(new Date())
 for(let id of ['prev','next'])$('#'+id).onclick=()=>{date=shift(date,id==='prev'?-7:7);render()}
 const modal=$('dialog')
 function openForm(t){
-editing=t;$('#title').textContent=t?'Editar actividad':'Nueva actividad';$('#name').value=t?.name||'';$('#time').value=t?.time||'08:00';$('#del').hidden=!t
+editing=t;$('#title').textContent=t?'Editar actividad':'Nueva actividad';$('#name').value=t?.name||'';$('#time').value=t?.time||'08:00';$('#del').hidden=!t;setupTimes(t)
 $('.choices').innerHTML=labels.map((l,i)=>'<label><input type="checkbox" '+((t?.days||[index(date)]).includes(i)?'checked':'')+'><span>'+l+'</span></label>').join('')
 $('#notice').textContent='Los cambios se aplican desde el '+fmt(date,{dateStyle:'long'})+'.';modal.showModal()
 }
@@ -88,7 +261,7 @@ modal.close();save()
 }
 $('form').onsubmit=e=>{e.preventDefault();let days=Array.from(document.querySelectorAll('.choices input')).flatMap((x,i)=>x.checked?[i]:[]),name=$('#name').value.trim()
 if(!days.length||!name){$('#notice').textContent='Escribe un nombre y selecciona al menos un día.';return}
-update({days,name,time:$('#time').value})}
+update({days,name,finish:$('#finish').value,onStart:$('#onStart').checked,onEnd:$('#onEnd').checked,alarm:Number($('#alarm').value),time:$('#time').value})}
 $('#del').onclick=()=>{if(confirm('¿Eliminar esta actividad desde el día seleccionado en adelante?'))update(null)}
 let today=key(new Date());setInterval(()=>{let now=key(new Date());if(now!==today&&!modal.open){if(key(date)===today)date=new Date();today=now;render()}},15000)
 render()
@@ -143,18 +316,267 @@ $('#export').onclick=()=>{
 }
 $('#import').onclick=()=>$('#file').click()
 function valid(data){
- return data&&Array.isArray(data.tasks)&&data.tasks.every(t=>t&&typeof t.name==='string'&&typeof t.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t.time)&&['number','string'].includes(typeof t.id)&&Array.isArray(t.days)&&t.days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&typeof t.start==='string'&&(!t.end||typeof t.end==='string'))&&data.done&&typeof data.done==='object'&&!Array.isArray(data.done)&&Object.values(data.done).every(x=>typeof x==='boolean')
+ return data&&Array.isArray(data.tasks)&&data.tasks.every(t=>t&&typeof t.name==='string'&&(t.finish===undefined||typeof t.finish==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t.finish)&&t.finish!==t.time)&&[t.onStart,t.onEnd].every(v=>v===undefined||typeof v==='boolean')&&typeof t.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t.time)&&['number','string'].includes(typeof t.id)&&Array.isArray(t.days)&&t.days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&typeof t.start==='string'&&(!t.end||typeof t.end==='string'))&&data.done&&typeof data.done==='object'&&!Array.isArray(data.done)&&Object.values(data.done).every(x=>typeof x==='boolean')
 }
 $('#file').onchange=async e=>{
  let f=e.target.files[0];if(!f)return
  try{
   let data=JSON.parse(await f.text());if(!valid(data))throw Error()
   if(db.tasks.length&&!confirm('La importación reemplazará tu rutina e historial actuales. ¿Continuar?'))return
-  localStorage.setItem(storage,JSON.stringify(data));db=data;select(new Date());$('#msg').textContent='Rutina importada.'
+  data=migrate(data);backup('Antes de importar',true);localStorage.setItem(storage,JSON.stringify(data));db=data;select(new Date());$('#msg').textContent='Rutina importada.'
  }catch{$('#msg').textContent='No se pudo importar. Verifica el archivo y el espacio disponible.'}
  finally{e.target.value=''}
 }
-if('serviceWorker' in navigator&&location.protocol==='https:'){
- navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('#offline').textContent='Disponible sin conexión').catch(()=>$('#offline').textContent='No se pudo activar el modo sin conexión.')
+const build=$('meta[name="ritmo-version"]').content
+const note=$('#updateStatus'),checkButton=$('#checkBuild'),applyButton=$('#applyBuild'),banner=$('#release')
+$('#installed').textContent='Ritmo '+build
+$('#offline').textContent='Ritmo '+build
+let reg,staged,checking=false,applying=false,reloadReady=false,lastCheck=0,later=false
+function statusUpdate(msg){note.textContent=msg}
+function showRelease(worker,version){
+ staged=worker
+ let label=version?'Ritmo '+version+' disponible':'Actualización disponible'
+ $('#releaseTitle').textContent=label
+ statusUpdate(label+'. Tus datos se conservan en este dispositivo.')
+ applyButton.hidden=false
+ checkButton.hidden=true
+ banner.hidden=later
+ $('#settings').classList.add('pending')
+}
+function getVersion(worker){
+ return new Promise(resolve=>{
+  const channel=new MessageChannel()
+  const end=v=>{clearTimeout(timer);channel.port1.close();resolve(v)}
+  const timer=setTimeout(()=>end(''),2200)
+  channel.port1.onmessage=e=>end(e.data)
+  try{worker.postMessage('VERSION',[channel.port2])}catch{end('')}
+ })
+}
+async function readyWorker(w){
+ const v=await getVersion(w)
+ if(w.state==='redundant')return
+ if(v===build){
+  if(w.state==='installed')w.postMessage('APPLY')
+  statusUpdate('Tienes la última versión.')
+  return
+ }
+ showRelease(w,v)
+}
+const watched=new WeakSet()
+function observe(w){
+ if(!w||watched.has(w))return
+ watched.add(w)
+ const changed=()=>{
+  if(w.state==='installed'&&reg.active)readyWorker(w)
+  if(w.state==='installing')statusUpdate('Descargando y comprobando archivos…')
+  if(w.state==='redundant'&&!staged)statusUpdate('Descarga incompleta. Vuelve a buscar en unos minutos.')
+  if(w.state==='activated'&&!staged)statusUpdate('Versión instalada y lista para usar.')
+ }
+ w.addEventListener('statechange',changed);changed()
+}
+async function checkBuild(force=false){
+ if(!reg||checking||applying||staged)return
+ if(!force&&Date.now()-lastCheck<300000)return
+ if(!navigator.onLine){statusUpdate('Sin conexión. Puedes seguir usando esta versión.');return}
+ checking=true;checkButton.disabled=true;lastCheck=Date.now()
+ statusUpdate('Buscando actualizaciones…')
+ try{
+  if(!reg.waiting&&!reg.installing)await reg.update()
+  if(reg.waiting)await readyWorker(reg.waiting)
+  else if(reg.installing)observe(reg.installing)
+  else if(!staged&&reg.active){
+   const v=await getVersion(reg.active)
+   if(v&&v!==build)showRelease(reg.active,v)
+   else statusUpdate(v?'Tienes la última versión.':'No se pudo verificar la versión. Vuelve a intentarlo.')
+  }
+ }catch{statusUpdate('No se pudo verificar la versión. Revisa la conexión e inténtalo de nuevo.')}
+ finally{checking=false;checkButton.disabled=false}
+}
+function installNow(){
+ if(applying||!staged)return
+ if(!$('#warning').hidden){alert('Hay datos sin guardar. Exporta una copia en Mis datos antes de recargar.');return}
+ if($('#send').disabled){alert('Espera a que termine el envío a Google Calendar.');return}
+ try{backup('Antes de actualizar')}catch(e){alert('No se pudo guardar una copia. No se ha solicitado el cambio. Revisa el espacio disponible.');return}
+ if(reloadReady||staged.state==='activated'){location.reload();return}
+ applying=true
+ statusUpdate('Aplicando actualización…')
+ $('#releaseTitle').textContent='Aplicando actualización…'
+ const retry=()=>{applying=false;statusUpdate('No se completó el cambio. Cierra y abre Ritmo para volver a intentarlo.');$('#releaseTitle').textContent='Reintentar actualización'}
+ try{staged.postMessage('APPLY');setTimeout(retry,12000)}catch{retry()}
+}
+$('#later').onclick=()=>{later=true;banner.hidden=true}
+$('#refreshBuild').onclick=applyButton.onclick=installNow
+checkButton.onclick=()=>checkBuild(true)
+async function updates(){
+ if(!('serviceWorker' in navigator)||location.protocol!=='https:'){
+  statusUpdate('Abre Ritmo desde GitHub Pages para actualizar.');checkButton.disabled=true;return
+ }
+ try{
+  navigator.serviceWorker.addEventListener('controllerchange',async()=>{
+   if(applying){location.reload();return}
+   const active=navigator.serviceWorker.controller
+   if(!active)return
+   const v=await getVersion(active)
+   if(v&&v!==build){reloadReady=true;showRelease(active,v)}
+  })
+  reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+  navigator.serviceWorker.ready.then(()=>$('#offline').textContent='Ritmo '+build+' · Disponible sin conexión')
+  reg.addEventListener('updatefound',()=>observe(reg.installing))
+  observe(reg.installing)
+  await checkBuild(true)
+  window.addEventListener('online',()=>checkBuild(true))
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkBuild()})
+  setInterval(()=>{if(!document.hidden)checkBuild()},3600000)
+ }catch{statusUpdate('No se pudo iniciar el actualizador. Comprueba tu conexión y vuelve a abrir Ritmo.');checkButton.onclick=updates}
+}
+updates()
+
+
+function getPref(k){try{return localStorage.getItem(storage+k)||''}catch{return ''}}
+function setPref(k,v){try{localStorage.setItem(storage+k,v);return true}catch{$('#warning').hidden=false;return false}}
+function theme(v){
+ document.documentElement.dataset.theme=v
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===v))
+ $('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
+}
+theme(getPref(':theme')||'bosque')
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{theme(b.dataset.t);setPref(':theme',b.dataset.t)})
+$('#settings').onclick=()=>{bellState();$('#prefs').showModal()}
+let ctx
+function beep(){
+ if(ctx?.state!=='running')return false
+ for(let i=0;i<3;i++){
+  const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+i*.43
+  osc.frequency.value=780;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.15,t+.015);gain.gain.exponentialRampToValueAtTime(.0001,t+.31)
+  osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.32)
+ }
+ return true
+}
+$('#sound').onclick=async()=>{
+ try{ctx??=new AudioContext();await ctx.resume();if(!beep())throw Error();$('#audioMsg').textContent='Sonido activo en esta sesión.'}
+ catch{$('#audioMsg').textContent='El dispositivo no permitió el sonido. Se mostrará el aviso en pantalla.'}
+}
+const bell=$('#bell'),bellMsg=$('#bellMsg')
+function supported(){return 'Notification' in window&&'serviceWorker' in navigator&&window.isSecureContext}
+function bellState(){
+ bell.disabled=!supported()
+ bellMsg.textContent=!supported()?'Este navegador no permite notificaciones. Prueba desde la app instalada.':Notification.permission==='denied'?'Permiso bloqueado. Habilita las notificaciones de este sitio en los ajustes de tu dispositivo.':Notification.permission==='granted'?'Permiso concedido. Puedes probar el aviso.':'Autoriza las notificaciones en este dispositivo para recibir los avisos.'
+ bell.textContent=supported()&&Notification.permission==='granted'?'Probar notificación':'Permitir notificaciones'
+}
+bellState()
+async function notify(body,tag){
+ if(!supported()||Notification.permission!=='granted')return false
+ try{
+  const reg=await navigator.serviceWorker.getRegistration()
+  if(!reg?.active)return false
+  await reg.showNotification('Ritmo',{body,icon:new URL('192.png',location.href).href,tag})
+  return true
+ }catch{return false}
+}
+bell.onclick=async()=>{
+ try{
+  if(Notification.permission==='default')await Notification.requestPermission()
+  bellState()
+  if(Notification.permission==='granted')bellMsg.textContent=await notify('Tus avisos están activados.','ritmo-test')?'Notificación de prueba enviada.':'No se pudo enviar la prueba. Recarga con conexión y revisa los permisos.'
+ }catch{bellMsg.textContent='Revisa los permisos de notificación del navegador.'}
+}
+function upcoming(now,days){
+ const out=[]
+ for(let i=-1;i<days;i++){
+  const {tasks,d,k}=stats(shift(now,i))
+  for(const t of tasks){
+   if(!hasAlarm(t)||db.done[k+':'+t.id])continue
+   const start=new Date(d);start.setHours(...t.time.split(':').map(Number),0,0)
+   const end=shift(d,finishOf(t)<t.time?1:0);end.setHours(...finishOf(t).split(':').map(Number),0,0)
+   const push=(kind,at,msg)=>out.push({t,k,start,end,at,kind,msg})
+   if(early(t))push('early',+start-t.alarm*60000,'En '+t.alarm+' min · '+t.name)
+   if(startEnabled(t))push('start',+start,'Empieza · '+t.name)
+   if(t.onEnd)push('end',+end,'Termina · '+t.name)
+  }
+ }
+ return out.sort((a,b)=>a.at-b.at)
+}
+function tick(now=new Date()){
+ let messages=[]
+ for(const {t,kind,at,msg} of upcoming(now,2)){
+  if(now-at<0||now-at>=60000)continue
+  const id=':v22:'+t.id+':'+kind
+  if(getPref(id)===String(at))continue
+  if(document.hidden&&(!supported()||Notification.permission!=='granted'))continue
+  if(!setPref(id,String(at)))continue
+  messages.push(msg)
+  notify(msg,'ritmo-'+id+'-'+at)
+ }
+ if(messages.length&&!document.hidden){
+  const box=$('#alertBox')
+  $('#alarmText').textContent=(box.open?$('#alarmText').textContent+' / ':'')+messages.join(' / ')
+  if(!box.open)box.showModal()
+  beep()
+ }
+}
+setInterval(()=>tick(),3000)
+document.addEventListener('visibilitychange',()=>{bellState();tick()})
+function calendarItems(now){
+ let events=new Map(),limit=shift(now,7);limit.setHours(0,0,0,0)
+ for(const x of upcoming(now,8)){
+  if(x.at<=+now||x.at>=+limit)continue
+  const id=x.k+':'+x.t.id+(x.kind==='end'?':finish':'')
+  if(!events.has(id))events.set(id,{...x,uid:id,offsets:[]})
+  events.get(id).offsets.push(x.kind==='early'?x.t.alarm:0)
+ }
+ return [...events.values()]
+}
+function eventData({t,start,end,kind,offsets}){
+ const last=kind==='end'
+ return {summary:(last?'Fin · ':'')+t.name,start:{dateTime:(last?end:start).toISOString()},end:{dateTime:(last?new Date(+end+60000):end).toISOString()},transparency:last?'transparent':'opaque',reminders:{useDefault:false,overrides:offsets.map(minutes=>({method:'popup',minutes}))}}
+}
+
+const client=$('#client'),result=$('#result'),send=$('#send')
+client.value=getPref(':client')
+function loadGoogle(){
+ if(window.google?.accounts?.oauth2)return
+ if($('#gis'))return
+ let s=document.createElement('script');s.id='gis';s.src='https://accounts.google.com/gsi/client'
+ s.onerror=()=>{s.remove();result.textContent='No se pudo cargar Google. Revisa tu conexión.'}
+ s.onload=()=>{result.textContent='Google está listo. Pulsa Conectar y enviar avisos.'}
+ document.head.append(s)
+}
+client.onchange=()=>{if(client.value.trim())loadGoogle()}
+async function publish(token,items,id){
+ async function api(path,method,body){
+  const r=await fetch('https://www.googleapis.com/calendar/v3/calendars'+path,{method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)})
+  if(!r.ok)throw Error(String(r.status))
+  return r.json()
+ }
+ let cal=getPref(':cal:'+id)
+ if(!cal){
+  cal=(await api('','POST',{summary:'Ritmo',timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone})).id
+  if(!setPref(':cal:'+id,cal))throw Error('storage')
+ }
+ const path='/'+encodeURIComponent(cal)+'/events'
+ let n=0
+ for(const item of items){
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ritmo:'+item.uid))
+  const eventId=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')
+  const data=eventData(item)
+  try{await api(path,'POST',{...data,id:eventId})}
+  catch(e){if(e.message!=='409')throw e;await api(path+'/'+eventId,'PUT',data)}
+  result.textContent='Enviados '+(++n)+' de '+items.length
+ }
+ result.textContent='Listo. '+n+' avisos en Google Calendar.'
+}
+send.onclick=()=>{
+ const id=client.value.trim(),now=new Date(),items=calendarItems(now)
+ if(!items.length){result.textContent='Primero activa una alarma futura en una actividad de los próximos siete días.';return}
+ if(!/^[\w-]+\.apps\.googleusercontent\.com$/.test(id)){result.textContent='Ingresa el ID de cliente web de Google Cloud.';return}
+ if(!setPref(':client',id))return
+ if(!window.google?.accounts?.oauth2){result.textContent='Preparando conexión…';loadGoogle();return}
+ if(!confirm('¿Enviar '+items.length+' avisos de los próximos siete días al calendario Ritmo?'))return
+ send.disabled=true
+ function fail(){result.textContent='No se completó el envío. Revisa tu cuenta, permisos y conexión. Puedes reintentar con la misma cuenta.';send.disabled=false}
+ try{google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/calendar.app.created',error_callback:fail,callback:async r=>{
+  if(!r.access_token)return fail()
+  try{await publish(r.access_token,items,id)}catch{fail()}finally{send.disabled=false}
+ }}).requestAccessToken()}catch{fail()}
 }
 </script></html>
