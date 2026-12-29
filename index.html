@@ -1,0 +1,160 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#156448"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./192.png"><title>Ritmo · Mi rutina</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#182e26;font:16px system-ui,sans-serif}header{background:white;border-bottom:1px solid #e7eae4}main,nav{width:min(940px,92%);margin:auto}nav,.line,.row,.hero,.tabs,button,.mark{display:flex;align-items:center}nav,.line{justify-content:space-between}nav{height:74px}.brand{font-size:24px;letter-spacing:-1px;font-weight:780;display:flex;align-items:center;gap:11px}.mark{gap:3px;transform:skew(-17deg)}i{display:block;width:7px;height:18px;background:#18805a;border-radius:5px}i:nth-child(2){height:30px}i:last-child{height:23px;background:#7eb944}.tabs{padding:4px;background:#f1f3ef;border-radius:13px}button{cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:inherit;border:0;background:none;border-radius:10px;justify-content:center;gap:8px;padding:10px 15px}button:hover{background:#edf3ec}.tabs button{padding:8px 18px;color:#617068}.tabs .active{background:white;box-shadow:0 1px 4px #0002;color:#126346}svg{width:19px;height:19px;flex:none}.primary,.selected,.primary:hover,.selected:hover{background:#156448;color:white}.primary{padding:13px 18px}.primary:hover{background:#0b5037}h1{font-size:34px;letter-spacing:-1.4px;margin:0}main{padding:31px 0 50px}.hero{background:#e1f2cf;border-radius:22px;position:relative;overflow:hidden;height:151px;margin:22px 0;gap:22px;padding:0 32px}.art{position:absolute;right:0;bottom:0;height:100%;width:61%}.ring{width:95px;height:95px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#177450 var(--p),#ffffffb8 0);position:relative}.ring b{display:grid;place-items:center;background:#e1f2cf;width:77px;height:77px;border-radius:50%;font-size:24px;letter-spacing:-1px}.copy{position:relative}.copy strong{font-size:21px;letter-spacing:-.6px}.copy div{color:#43634c;margin-top:5px;font-size:15px}.panel{background:white;border:1px solid #e2e7df;border-radius:19px;overflow:hidden}.week{padding:14px 20px 17px}.controls{display:flex;align-items:center;gap:5px}.controls button{padding:7px;border:1px solid #e2e7df}.controls #today{padding:7px 13px;margin-right:5px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}.days button{flex-direction:column;gap:2px;padding:8px 0;font-weight:500;border-radius:13px}.days b{font-size:20px}.days span{opacity:.8}.days small{font-size:12px}h2{font-size:21px;letter-spacing:-.6px;margin:24px 0 15px}.row{gap:16px;padding:14px 20px;min-height:70px}.row+.row{border-top:1px solid #edf0ea}.check{border:2px solid #bfcac2;width:23px;height:23px;border-radius:8px;padding:0;flex:none}.done .check{background:#167353;color:white;border-color:#167353}.done .task{text-decoration:line-through;color:#708178}.task{font-size:16px;flex:1;justify-content:start;text-align:left;padding:5px 0;overflow-wrap:anywhere}.task:hover{background:none;color:#197450}.symbol{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;flex:none}.symbol svg{width:22px;height:22px}.edit{padding:7px;color:#708178}time{font-size:14px;color:#596b62;font-variant-numeric:tabular-nums}.empty{text-align:center;padding:32px}.bar{height:9px;background:#e9efe8;border-radius:10px;flex:1;overflow:hidden}.bar div{background:#389369;height:100%}.summary{width:100%;border-radius:0}.summary span{width:100px;text-align:left}dialog{border:none;color:inherit;border-radius:20px;padding:24px;width:min(430px,94%)}dialog::backdrop{background:#102e2566}dialog h2{margin:0}label,legend{display:block;font-size:14px;font-weight:600;margin-top:17px}input{display:block;font:inherit;font-size:16px;border:1px solid #ccd7cd;border-radius:10px;padding:11px;width:100%;margin-top:6px}fieldset{border:0;padding:0;margin:18px 0}.choices{display:flex;justify-content:space-between;gap:3px}.choices label{flex:1;margin-top:9px}.choices input{position:absolute;opacity:0;width:1px}.choices span{display:block;text-align:center;background:#edf2ec;padding:10px 0;border-radius:8px;cursor:pointer}.choices :checked+span{background:#156448;color:white}.choices :focus-visible+span{outline:2px solid orange}p{font-size:14px;color:#596b62}#del{color:#b53c34}[hidden]{display:none!important}
+@media(max-width:650px){nav{height:64px}.tabs button{padding:8px 12px}.tabs svg{display:none}main{padding-top:22px}h1{font-size:27px}.primary{padding:11px 12px}.hero{height:132px;padding:0 14px;gap:12px;margin:16px 0}.art{width:62%;height:70%;right:-14%;mask-image:linear-gradient(90deg,transparent,#000 55%)}.ring{width:68px;height:68px}.ring b{width:55px;height:55px;font-size:18px}.copy strong{font-size:17px}.copy div{font-size:13px;max-width:133px}.week{padding:12px 9px}.days{gap:2px}.days button{font-size:13px}.days b{font-size:17px}.row{gap:9px;padding:12px 10px}.task{font-size:14px}.symbol{width:32px;height:34px}.edit{padding:3px}time{font-size:13px}.week strong{font-size:14px}h2{font-size:18px}}
+details,.chart{padding:20px;margin-top:20px}summary{cursor:pointer;font-weight:600}.chart h2{margin:8px 0 20px}#grid{display:grid;grid-template-columns:32px repeat(13,minmax(0,1fr));gap:4px;align-items:center;font-size:12px;color:#52645c}#grid button{padding:0;width:100%;height:34px;border-radius:5px;box-shadow:inset 0 0 0 1px #112b2010}#grid button[aria-pressed=true]{outline:2px solid #173d32;outline-offset:1px}#grid button:disabled{opacity:.25;cursor:default}.g0{background:#e7ece9}.g1{background:#bce99c}.g2{background:#78cc85}.g3{background:#33a266}.g4{background:#106044}.free{background:white;border:1px dashed #afc9b7}.legend{display:flex;align-items:center;justify-content:end;gap:5px;font-size:13px;margin-top:18px}.legend span{width:15px;height:15px;border-radius:4px}.detail{border-top:1px solid #e1e8df;padding-top:16px}#score{font-size:14px;margin-top:5px}#offline{text-align:center}.check:disabled{opacity:.45}.task:disabled{color:inherit}button{touch-action:manipulation}
+@media(max-width:650px){.chart{padding:14px 10px}#grid{gap:3px;grid-template-columns:26px repeat(13,minmax(0,1fr))}#grid button{height:26px;border-radius:4px}.tabs button{padding:8px;font-size:13px}.brand{font-size:20px;gap:7px}.detail{font-size:14px}.chart h2{font-size:17px}#hist h1{font-size:23px}.controls{gap:3px}.chart p{font-size:13px}.check{width:24px;height:24px}}
+@media(max-width:360px){.mark{display:none}.tabs button{padding:8px 6px}.symbol{display:none}}
+</style>
+<header><nav><div class="brand"><div class="mark"><i></i><i></i><i></i></div>Ritmo</div><div class="tabs"><button id="day">Día</button><button id="seven">Semana</button><button id="history">Progreso</button></div></nav></header>
+<main><div id="routine"><div class="line"><h1>Mi rutina</h1><button id="add" class="primary">Nueva actividad</button></div>
+<div class="hero"><svg class="art" viewBox="0 0 560 150" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="fade"><stop stop-color="#e1f2cf"/><stop offset=".32" stop-color="#e1f2cf" stop-opacity="0"/></linearGradient><g id="tree"><path d="M0 0L-10 23H-6L-15 40H-9L-19 58H19L9 40H15L6 23H10Z"/><path d="M-2 50H2V65H-2Z"/></g></defs>
+<circle cx="377" cy="60" r="37" fill="#ffdc79"/><path fill="#b9db9f" d="M0 128Q70 108 135 81T265 74T426 63T560 45V150H0"/>
+<path fill="#86bf89" d="M0 130Q92 68 207 100T381 102Q495 54 560 76V150H0"/>
+<path fill="#4d996f" d="M62 150Q179 127 249 97T420 92T560 112V150"/>
+<path fill="#f8ecad" d="M330 81Q247 94 339 107T317 150H243Q398 120 315 112T330 81"/>
+<path stroke="#274f3b" stroke-width="2.5" d="M331 82V36"/><path fill="#f47946" d="M332 36q13 -7 30 1l-7 7 6 8q-14 -7 -29 0Z"/>
+<path d="M209 40q6 -1 10 5 2 -7 10 -8M250 28q4 0 7 4 3 -5 7 -5M190 58q4 0 7 4 3 -5 7 -5" stroke="#325942" fill="none" stroke-width="2" stroke-linecap="round"/>
+<g fill="#27765a"><use href="#tree" transform="translate(474 52)"/><use href="#tree" transform="translate(444 77) scale(.7)"/><use href="#tree" transform="translate(175 86) scale(.7)"/></g>
+<path fill="#20654b" d="M0 123Q118 93 254 150H0M355 150Q480 91 560 93V150"/><g fill="#154c3b"><use href="#tree" transform="translate(521 25) scale(1.55)"/><use href="#tree" transform="translate(494 74) scale(.9)"/><path d="M407 150Q495 114 560 119V150"/></g><path fill="url(#fade)" d="M0 0H560V150H0Z"/></svg>
+<div class="ring"><b id="pct"></b></div><div class="copy"><strong id="progress"></strong><div id="count"></div></div></div>
+<section class="panel week"><div class="line"><strong id="month"></strong><div class="controls"><button id="today">Hoy</button><button id="prev" aria-label="Semana anterior"></button><button id="next" aria-label="Semana siguiente"></button></div></div><div class="days"></div></section>
+<h2 id="heading"></h2><section class="panel" id="list"></section></div><section id="hist" hidden>
+<div class="line"><h1>Progreso</h1><div class="controls"><button id="back" aria-label="Período anterior"></button><button id="now">Hoy</button><button id="forward" aria-label="Período siguiente"></button></div></div>
+<section class="panel chart"><strong id="range"></strong><h2 id="total"></h2><div id="grid"></div>
+<div class="legend">Menos <span class="g0"></span><span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span> Más</div>
+<p>El verde indica el porcentaje de actividades completadas. Los días libres aparecen sin relleno.</p>
+<div class="line detail"><div><strong id="chosen"></strong><div id="score"></div></div><button id="view" class="primary">Ver día</button></div></section></section>
+<details class="panel"><summary>Mis datos</summary><p>Tu rutina se guarda en este dispositivo. Exporta una copia antes de cambiar de navegador o borrar datos.</p><div class="controls"><button id="export">Exportar copia</button><button id="import">Importar rutina</button><input hidden type="file" accept=".json,application/json" id="file"></div><p id="msg" role="status"></p></details><p id="offline"></p>
+<p id="warning" hidden>No se pudo guardar en este navegador.</p></main>
+<dialog><form><div class="line"><h2 id="title"></h2><button type="button" id="close" aria-label="Cerrar">✕</button></div><label>Actividad<input id="name" required maxlength="75" placeholder="Ej. Leer 20 minutos"></label><label>Hora<input type="time" id="time" required></label><fieldset><legend>Repetir cada semana</legend><div class="choices"></div></fieldset><p id="notice"></p><div class="line"><button type="button" id="del">Eliminar</button><button class="primary">Guardar</button></div></form></dialog>
+<script>const $=s=>document.querySelector(s), paths={
+sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+gym:'M3 7v10M6 5v14M18 5v14M21 7v10M6 12h12M1 12h2m18 0h2',
+work:'M4 5h16v12H4zM2 20h20M9 9l-2 2 2 2m6-4 2 2-2 2',
+food:'M4 3v6q3 5 6 0V3M7 3v18M18 21V3q-5 4-4 11h4',
+moon:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z',
+check:'M5 12l5 5L20 7',edit:'M4 16L16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
+prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',add:'M12 4v16M4 12h16',day:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',seven:'M4 5h16v16H4zM4 10h16M9 10v11m6-11v11'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+for(let k of ['day','seven','add','prev','next'])$('#'+k).insertAdjacentHTML('afterbegin',icon(k))
+const labels=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],index=d=>(d.getDay()+6)%7,shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-'),fmt=(d,opts)=>d.toLocaleDateString('es-ES',opts),cap=s=>s[0].toUpperCase()+s.slice(1)
+let date=new Date(),weekly=false,editing,db={tasks:[],done:{}}
+const storage='ritmo:1:'+new URL('.',location.href).pathname
+try{db=JSON.parse(localStorage.getItem(storage))||db}catch{$('#warning').hidden=false}
+function save(){try{localStorage.setItem(storage,JSON.stringify(db))}catch{$('#warning').hidden=false}render()}
+function stats(d){let k=key(d),tasks=db.tasks.filter(t=>t.start<=k&&(!t.end||t.end>k)&&t.days.includes(index(d))).sort((a,b)=>a.time.localeCompare(b.time)),n=tasks.length,c=tasks.filter(t=>db.done[k+':'+t.id]).length;return {tasks,n,c,d,k}}
+const percent=(c,n)=>n?Math.round(100*c/n)+'%':'0%'
+function render(){
+showPane(false)
+
+let week=labels.map((_,i)=>stats(shift(date,i-index(date)))),a=stats(date),n=weekly?week.reduce((s,x)=>s+x.n,0):a.n,c=weekly?week.reduce((s,x)=>s+x.c,0):a.c
+$('#seven').classList.toggle('active',weekly);$('#day').classList.toggle('active',!weekly)
+$('#pct').textContent=percent(c,n);$('.ring').style.setProperty('--p',percent(c,n))
+$('#progress').textContent=weekly?'Progreso semanal':a.k===key(new Date())?'Progreso de hoy':'Progreso del día'
+$('#count').textContent=n?c+' de '+n+' actividades completadas':'Sin actividades'
+$('#month').textContent=cap(fmt(date,{month:'long',year:'numeric'}))
+$('.days').innerHTML=week.map(({d,k,c,n},i)=>'<button class="'+(!weekly&&k===a.k?'selected':'')+'" aria-label="'+fmt(d,{dateStyle:'full'})+'"><span>'+labels[i]+'</span><b>'+d.getDate()+'</b>'+(weekly?'<small>'+(n?c+'/'+n:'Libre')+'</small>':'')+'</button>').join('')
+document.querySelectorAll('.days button').forEach((b,i)=>b.onclick=()=>select(week[i].d))
+$('#heading').textContent=weekly?'Resumen semanal':cap(fmt(date,{weekday:'long',day:'numeric',month:'long'}))
+let list=$('#list');list.replaceChildren()
+if(weekly){for(let {d,c,n} of week){let b=document.createElement('button');b.className='row summary';b.innerHTML='<span>'+cap(fmt(d,{weekday:'long'}))+'</span><div class="bar"><div style="width:'+percent(c,n)+'"></div></div>'+(n?c+' / '+n:'Libre');b.onclick=()=>select(d);list.append(b)}return}
+if(!db.tasks.length){list.innerHTML='<div class=empty>Agrega una actividad o importa tu rutina desde <b>Mis datos</b>.</div>';return}
+if(!n)list.innerHTML='<div class="empty">Día libre · Sin actividades programadas</div>'
+for(let t of a.tasks){
+let k=a.k+':'+t.id,done=!!db.done[k],row=document.createElement('div'),[type,bg,fg]=/calistenia|entren|ejercicio/i.test(t.name)?['gym','#ede7ff','#8056c3']:/comer|desay|almor|cenar/i.test(t.name)?['food','#ffe8dc','#bc5c32']:/dorm|sueño/i.test(t.name)?['moon','#e8e9fc','#5254a5']:/levantar|despert/i.test(t.name)?['sun','#fff1c9','#c67a04']:['work','#dfefFF','#336ba8']
+row.className='row'+(done?' done':'')
+row.innerHTML='<button class="check" role="checkbox" aria-checked="'+done+'">'+(done?icon('check'):'')+'</button><div class="symbol" style="color:'+fg+';background:'+bg+'">'+icon(type)+'</div><button class="task"></button><time>'+t.time+'</time><button class="edit">'+icon('edit')+'</button>'
+let [check,name,edit]=row.querySelectorAll('button');name.textContent=t.name;check.ariaLabel=t.name;edit.ariaLabel='Editar '+t.name
+if(a.k>key(new Date())){check.disabled=name.disabled=true;check.title='Fecha futura'};check.onclick=name.onclick=()=>{db.done[k]=!done;save()};edit.onclick=()=>openForm(t);list.append(row)
+}}
+function select(d){date=d;weekly=false;render()}
+$('#day').onclick=()=>select(date);$('#seven').onclick=()=>{weekly=true;render()}
+$('#today').onclick=()=>select(new Date())
+for(let id of ['prev','next'])$('#'+id).onclick=()=>{date=shift(date,id==='prev'?-7:7);render()}
+const modal=$('dialog')
+function openForm(t){
+editing=t;$('#title').textContent=t?'Editar actividad':'Nueva actividad';$('#name').value=t?.name||'';$('#time').value=t?.time||'08:00';$('#del').hidden=!t
+$('.choices').innerHTML=labels.map((l,i)=>'<label><input type="checkbox" '+((t?.days||[index(date)]).includes(i)?'checked':'')+'><span>'+l+'</span></label>').join('')
+$('#notice').textContent='Los cambios se aplican desde el '+fmt(date,{dateStyle:'long'})+'.';modal.showModal()
+}
+$('#add').onclick=()=>openForm();$('#close').onclick=()=>modal.close()
+function update(task){
+let start=key(date)
+if(editing){db.tasks=db.tasks.filter(t=>t.id!==editing.id||t.start<start);editing.end=start}
+if(task)db.tasks.push({...task,start,id:editing?.id??crypto.randomUUID()})
+modal.close();save()
+}
+$('form').onsubmit=e=>{e.preventDefault();let days=Array.from(document.querySelectorAll('.choices input')).flatMap((x,i)=>x.checked?[i]:[]),name=$('#name').value.trim()
+if(!days.length||!name){$('#notice').textContent='Escribe un nombre y selecciona al menos un día.';return}
+update({days,name,time:$('#time').value})}
+$('#del').onclick=()=>{if(confirm('¿Eliminar esta actividad desde el día seleccionado en adelante?'))update(null)}
+let today=key(new Date());setInterval(()=>{let now=key(new Date());if(now!==today&&!modal.open){if(key(date)===today)date=new Date();today=now;render()}},15000)
+render()
+
+function showPane(h){
+ $('#routine').hidden=h;$('#hist').hidden=!h
+ for(let id of ['day','seven','history'])$('#'+id).classList.toggle('active',id===(h?'history':weekly?'seven':'day'))
+}
+let chosen=new Date()
+function level(c,n){return !n?'free':'g'+Math.ceil(4*c/n)}
+function heat(){
+ showPane(true)
+ const now=new Date(),end=shift(chosen,6-index(chosen)),start=shift(end,-90),grid=$('#grid')
+ $('#forward').disabled=key(end)>=key(now)
+ const short=d=>fmt(d,{day:'numeric',month:'short',year:'numeric'})
+ $('#range').textContent=short(start)+' – '+short(key(end)>key(now)?now:end)
+ grid.replaceChildren()
+ let total=0,active=0
+ function label(t){let span=document.createElement('span');span.textContent=t;grid.append(span)}
+ label('')
+ for(let w=0;w<13;w++){let d=shift(start,w*7);label(!w||d.getDate()<=7?fmt(d,{month:'short'}).slice(0,3):'')}
+ for(let i=0;i<7;i++){
+  label(labels[i])
+  for(let w=0;w<13;w++){
+   let {d,k,c,n}=stats(shift(start,w*7+i)),b=document.createElement('button')
+   b.disabled=k>key(now);b.className=level(c,n)
+   if(!b.disabled){total+=c;if(c)active++}
+   let detail=n?c+' de '+n+' · '+percent(c,n):'Día libre'
+   b.title=short(d)+' · '+detail;b.setAttribute('aria-label',b.title)
+   function focusDay(){
+    chosen=d;$('#chosen').textContent=cap(fmt(d,{weekday:'short',day:'numeric',month:'long'}))
+    $('#score').textContent=detail
+    grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false')
+    b.setAttribute('aria-pressed','true')
+   }
+   b.onclick=focusDay;grid.append(b);if(k===key(chosen))focusDay()
+  }
+ }
+ $('#total').textContent=total+' actividades · '+active+' días con avance'
+}
+$('#history').onclick=()=>{chosen=key(date)>key(new Date())?new Date():date;heat()}
+$('#now').onclick=()=>{chosen=new Date();heat()}
+$('#view').onclick=()=>{select(chosen);window.scrollTo(0,0)}
+for(let [id,n] of [['back',-91],['forward',91]]){
+ let b=$('#'+id);b.innerHTML=icon(n<0?'prev':'next')
+ b.onclick=()=>{let last=shift(chosen,6-index(chosen)+n);chosen=key(last)>key(new Date())?new Date():last;heat()}
+}
+$('#export').onclick=()=>{
+ let a=document.createElement('a');a.download='Ritmo-'+key(new Date())+'.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('#import').onclick=()=>$('#file').click()
+function valid(data){
+ return data&&Array.isArray(data.tasks)&&data.tasks.every(t=>t&&typeof t.name==='string'&&typeof t.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t.time)&&['number','string'].includes(typeof t.id)&&Array.isArray(t.days)&&t.days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&typeof t.start==='string'&&(!t.end||typeof t.end==='string'))&&data.done&&typeof data.done==='object'&&!Array.isArray(data.done)&&Object.values(data.done).every(x=>typeof x==='boolean')
+}
+$('#file').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return
+ try{
+  let data=JSON.parse(await f.text());if(!valid(data))throw Error()
+  if(db.tasks.length&&!confirm('La importación reemplazará tu rutina e historial actuales. ¿Continuar?'))return
+  localStorage.setItem(storage,JSON.stringify(data));db=data;select(new Date());$('#msg').textContent='Rutina importada.'
+ }catch{$('#msg').textContent='No se pudo importar. Verifica el archivo y el espacio disponible.'}
+ finally{e.target.value=''}
+}
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('#offline').textContent='Disponible sin conexión').catch(()=>$('#offline').textContent='No se pudo activar el modo sin conexión.')
+}
+</script></html>
