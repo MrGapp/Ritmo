@@ -1,5 +1,5 @@
 // Cada publicación lleva la misma versión aquí y en el meta ritmo-version de index.html.
-const VERSION='2.4.0'
+const VERSION='2.5.0'
 const root=self.registration.scope
 const prefix='ritmo-'+root+'-v'
 const bucket=prefix+VERSION
@@ -10,7 +10,7 @@ async function installRelease(){
  const responses=await Promise.all(assets.map(async name=>{
   const r=await fetch(url(name),{cache:'no-store'})
   if(!r.ok||r.redirected)throw Error('Descarga incompleta')
-  if(name==='anterior.html'&&!(await r.clone().text()).includes('name="ritmo-version" content="2.3.0"'))throw Error('Falta la versión anterior')
+  if(name==='anterior.html'&&!(await r.clone().text()).includes('name="ritmo-version" content="2.4.0"'))throw Error('Falta la versión anterior')
   if((name==='index.html'||name==='recuperar.html')&&!(await r.clone().text()).includes('<meta name="ritmo-version" content="'+VERSION+'">'))throw Error('Publicación en curso')
   if(name.endsWith('.png')&&!r.headers.get('content-type')?.startsWith('image/png'))throw Error('Icono no válido')
   if(name.endsWith('.webmanifest'))await r.clone().json()

@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ritmo-version" content="2.4.0"><title>Recuperación · Ritmo</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ritmo-version" content="2.5.0"><title>Recuperación · Ritmo</title>
 <style>
 *{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#163a2e;background:#f5f8f4;margin:0}main{width:min(92%,670px);margin:28px auto 65px}h1{font-size:clamp(24px,6vw,34px);letter-spacing:-1px}h2{font-size:20px;margin:25px 0 8px}section,article{padding:18px;border:1px solid #dfe9e2;border-radius:18px;background:white;margin:12px 0}a{font-weight:650;color:#146749}button{font:600 14px system-ui;border:0;border-radius:11px;background:#146749;color:white;padding:13px;margin:5px 6px 0 0;cursor:pointer}button+button,#exportNow{color:#146749;background:#e0f0e6}button:disabled{opacity:.45}p,#copies{font-size:15px;color:#50665d}#error{font-weight:600;color:#9b4812}header{display:flex;justify-content:space-between;align-items:center}header b{font-size:23px}
 </style>
@@ -6,14 +6,23 @@
 <section><strong id="current"></strong><p>Cambiar de versión conserva los registros actuales. Cierra las demás ventanas de Ritmo antes de cambiar o restaurar.</p><button id="switch"></button></section>
 <h2>Copias en este dispositivo</h2><p>Se guardan las cinco copias más recientes, incluido el estado anterior a cada actualización. Incluyen rutina, progreso, tema y ajustes de Calendar. Las descargas JSON incluyen solo la rutina y el progreso.</p>
 <button id="copy">Guardar copia</button><button id="exportNow">Descargar rutina actual</button><p id="error" role="status"></p><div id="copies"></div></main>
-<script>function valid(data){
- return data&&Array.isArray(data.tasks)&&data.tasks.every(t=>t&&typeof t.name==='string'&&(t.finish===undefined||typeof t.finish==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t.finish)&&t.finish!==t.time)&&[t.onStart,t.onEnd].every(v=>v===undefined||typeof v==='boolean')&&typeof t.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t.time)&&['number','string'].includes(typeof t.id)&&Array.isArray(t.days)&&t.days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&typeof t.start==='string'&&(!t.end||typeof t.end==='string'))&&data.done&&typeof data.done==='object'&&!Array.isArray(data.done)&&Object.values(data.done).every(x=>typeof x==='boolean')
+<script>
+function validLog(log){
+ const clock=s=>typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s)
+ return log===undefined||!!log&&typeof log==='object'&&!Array.isArray(log)&&Object.entries(log).every(([k,row])=>{
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!row||typeof row!=='object'||Array.isArray(row))return false
+ const {sleep:s,work:w,exercise:x,meals:m}=row
+ return (s===undefined||s&&(s.zero===true||clock(s.bed)&&clock(s.wake)&&s.bed!==s.wake))&&(w===undefined||Number.isInteger(w)&&w>=0&&w<=1440)&&(x===undefined||x===1||x===0)&&(m===undefined||Array.isArray(m)&&new Set(m).size===m.length&&m.every(v=>['breakfast','lunch','dinner'].includes(v)))
+ })
+}
+function valid(data){
+ return data&&validLog(data.journal)&&Array.isArray(data.tasks)&&data.tasks.every(t=>t&&typeof t.name==='string'&&(t.finish===undefined||typeof t.finish==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t.finish)&&t.finish!==t.time)&&[t.onStart,t.onEnd].every(v=>v===undefined||typeof v==='boolean')&&typeof t.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t.time)&&['number','string'].includes(typeof t.id)&&Array.isArray(t.days)&&t.days.every(n=>Number.isInteger(n)&&n>=0&&n<7)&&typeof t.start==='string'&&(!t.end||typeof t.end==='string'))&&data.done&&typeof data.done==='object'&&!Array.isArray(data.done)&&Object.values(data.done).every(x=>typeof x==='boolean')
 }
 const storage='ritmo:1:'+new URL('.',location.href).pathname
-const currentRelease='2.4.0',oldRelease='2.3.0'
+const currentRelease='2.5.0',oldRelease='2.4.0'
 const vaultKey=storage+':copies',flagKey=storage+':useOld',versionKey=storage+':lastRelease'
 const fields=[':theme',':client',':cal:']
-function allowedKey(k){return k===':theme'||k===':client'||k.startsWith(':cal:')}
+function allowedKey(k){return k===':metric'||k===':theme'||k===':client'||k.startsWith(':cal:')}
 function prefsCopy(){
  const prefs={}
  for(let i=0;i<localStorage.length;i++){
